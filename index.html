@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kamera PaSya" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Kamera &amp; Template PNG — by PaSya</title>
+  <style>
+    :root {
+      --bg-base: #0b0d12;
+      --bg-surface: #131722;
+      --bg-elevated: #1b2130;
+      --bg-card: #161b26;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f4f6fb;
+      --text-secondary: #9aa4b8;
+      --text-muted: #6c768c;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --success: #10b981;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warning: #f59e0b;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.55);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background: radial-gradient(circle at top center, #161d2e 0%, var(--bg-base) 55%);
+    }
+
+    /* Header & Mode Tabs */
+    .app-header {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px 8px;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .creator-badge span {
+      color: #60a5fa;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .mode-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* Stage / Viewfinder */
+    .stage-wrapper {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 680px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #06080c;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #06080c;
+      transition: transform 0.2s ease;
+    }
+
+    #cameraVideo.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .camera-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.18s ease-out;
+    }
+
+    .camera-flash.active {
+      opacity: 0.75;
+      transition: none;
+    }
+
+    .last-snap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .last-snap-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #liveTemplateOverlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+      object-fit: contain;
+    }
+
+    #liveTemplateOverlay.visible {
+      display: block;
+    }
+
+    #liveTemplateOverlay.mode-fill {
+      object-fit: cover;
+    }
+
+    #liveTemplateOverlay.mode-stretch {
+      object-fit: fill;
+    }
+
+    /* Floating Status & Quick Badges inside Stage */
+    .stage-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(11, 13, 18, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .hud-dot.off {
+      background: var(--warning);
+    }
+
+    /* Camera Error / Empty State */
+    .stage-overlay-msg {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+    }
+
+    .stage-overlay-msg.visible {
+      display: flex;
+    }
+
+    .msg-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--danger-soft);
+      color: #f87171;
+      display: grid;
+      place-items: center;
+    }
+
+    .msg-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .msg-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      max-width: 320px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    /* Gallery Interactive Canvas */
+    #galleryCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #galleryCanvas:active {
+      cursor: grabbing;
+    }
+
+    .gallery-empty {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+      background: radial-gradient(circle at center, #182032 0%, #090b10 100%);
+      cursor: pointer;
+    }
+
+    .gallery-empty.hidden {
+      display: none;
+    }
+
+    .empty-upload-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      border: 2px dashed rgba(96, 165, 250, 0.5);
+      background: var(--accent-soft);
+      color: #60a5fa;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Controls Dock */
+    .controls-dock {
+      flex-shrink: 0;
+      background: rgba(19, 23, 34, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Camera Main Action Bar */
+    .shutter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 6px;
+    }
+
+    .shutter-btn {
+      appearance: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: transparent;
+      padding: 4px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .shutter-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .shutter-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .shutter-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .shutter-btn:active:not(:disabled) .shutter-inner {
+      background: #93c5fd;
+    }
+
+    /* Slider for Gallery Zoom */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .slider-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      min-width: 44px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-base);
+      cursor: pointer;
+    }
+
+    .zoom-val {
+      font-size: 0.75rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      min-width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .app-footer {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 4px 12px 6px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+    }
+
+    .app-footer strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Modal Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 7, 11, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.visible {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 55dvh;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: #06080c;
+      object-fit: contain;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 60;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: #2a1418;
+      color: #fecaca;
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: #0f2922;
+      color: #a7f3d0;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Landscape mobile adaptation */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 14px;
+      }
+
+      .mode-tabs {
+        width: auto;
+        min-width: 280px;
+      }
+
+      .mode-panel.active {
+        flex-direction: row;
+      }
+
+      .stage-wrapper {
+        padding: 8px 10px;
+      }
+
+      .controls-dock {
+        width: 270px;
+        border-top: none;
+        border-left: 1px solid var(--border-subtle);
+        justify-content: center;
+        overflow-y: auto;
+      }
+
+      .shutter-bar {
+        justify-content: center;
+      }
+
+      .app-footer {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+          <span class="brand-title">Kamera &amp; Template PNG</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" class="btn btn-primary" id="btnInstallPwa" style="display:none; padding:4px 10px; font-size:0.72rem; border-radius:999px;">Instal App</button>
+          <div class="creator-badge">by <span>PaSya</span></div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Pilih Mode Aplikasi">
+        <button type="button" class="tab-btn active" id="tabCamera" data-mode="camera">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Kamera Live
+        </button>
+        <button type="button" class="tab-btn" id="tabGallery" data-mode="gallery">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Edit Foto Galeri
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- MODE 1: KAMERA LIVE -->
+      <section class="mode-panel active" id="panelCamera" aria-label="Mode Kamera Live">
+        <div class="stage-wrapper">
+          <div class="stage-box" id="cameraStage">
+            <div class="stage-hud-top">
+              <div class="hud-pill" id="cameraStatusPill">
+                <span class="hud-dot" id="cameraStatusDot"></span>
+                <span id="cameraStatusText">Menghubungkan kamera...</span>
+              </div>
+              <div class="hud-pill" id="liveTemplatePill" style="display: none;">
+                <span id="liveTemplateName">Template aktif</span>
+              </div>
+            </div>
+
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <img id="liveTemplateOverlay" alt="Overlay Template PNG" />
+            <div class="camera-flash" id="cameraFlash"></div>
+
+            <!-- Camera Error Overlay -->
+            <div class="stage-overlay-msg" id="cameraErrorOverlay">
+              <div class="msg-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <h2 class="msg-title" id="cameraErrorTitle">Kamera Tidak Dapat Diakses</h2>
+              <p class="msg-desc" id="cameraErrorDesc">Izinkan akses kamera pada browser Anda atau gunakan mode Edit Foto Galeri.</p>
+              <div class="msg-actions">
+                <button type="button" class="btn btn-primary" id="btnRetryCamera">Coba Lagi</button>
+                <button type="button" class="btn" id="btnGoGalleryFromErr">Buka Edit Galeri</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-dock">
+          <div class="control-row">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn" id="btnUploadPngLive">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload PNG
+              </button>
+              <button type="button" class="btn btn-danger" id="btnClearPngLive" disabled title="Hapus template PNG">
+                Hapus
+              </button>
+            </div>
+
+            <div class="pill-group" aria-label="Penyesuaian Template">
+              <button type="button" class="pill-btn active" id="btnTplFitLive" data-tpl-mode="fit" disabled>Fit</button>
+              <button type="button" class="pill-btn" id="btnTplFillLive" data-tpl-mode="fill" disabled>Fill</button>
+              <button type="button" class="pill-btn" id="btnTplStretchLive" data-tpl-mode="stretch" disabled>Stretch</button>
+              <button type="button" class="pill-btn" id="btnTplResetLive" disabled>Reset</button>
+            </div>
+          </div>
+
+          <div class="shutter-bar">
+            <button type="button" class="btn btn-icon" id="btnSwitchCamera" title="Ganti Kamera Depan/Belakang" aria-label="Ganti Kamera Depan atau Belakang">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0-4.4-3.6-8-8-8s-8 3.6-8 8"/><polyline points="1 7 4 10 7 7"/><path d="M4 14c0 4.4 3.6 8 8 8s8-3.6 8-8"/><polyline points="23 17 20 14 17 17"/></svg>
+            </button>
+
+            <button type="button" class="shutter-btn" id="btnSnap" title="Ambil Foto" aria-label="Jepret Foto">
+              <span class="shutter-inner"></span>
+            </button>
+
+            <button type="button" class="last-snap-btn" id="btnLastSnap" title="Lihat foto terakhir" aria-label="Lihat foto terakhir" style="visibility:hidden;">
+              <img id="lastSnapThumb" alt="Foto terakhir" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: EDIT FOTO GALERI -->
+      <section class="mode-panel" id="panelGallery" aria-label="Mode Edit Foto Galeri">
+        <div class="stage-wrapper">
+          <div class="stage-box" id="galleryStage">
+            <div class="stage-hud-top">
+              <div class="hud-pill" id="galleryStatusPill">
+                <span class="hud-dot off" id="galleryStatusDot"></span>
+                <span id="galleryStatusText">Belum ada foto</span>
+              </div>
+              <div class="hud-pill" id="galleryTemplatePill" style="display: none;">
+                <span id="galleryTemplateName">Template aktif</span>
+              </div>
+            </div>
+
+            <canvas id="galleryCanvas"></canvas>
+
+            <div class="gallery-empty" id="galleryEmptyState">
+              <div class="empty-upload-ring">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <h2 class="msg-title">Pilih Foto dari Galeri</h2>
+              <p class="msg-desc">Ketuk area ini untuk mengunggah foto JPG, PNG, atau WEBP lalu gabungkan dengan template PNG transparan.</p>
+              <button type="button" class="btn btn-primary" id="btnUploadPhotoEmpty">Upload Foto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-dock">
+          <div class="slider-row">
+            <span class="slider-label">Zoom</span>
+            <input type="range" id="galleryZoomSlider" min="0.5" max="3" step="0.02" value="1" disabled />
+            <span class="zoom-val" id="galleryZoomVal">100%</span>
+            <button type="button" class="pill-btn" id="btnResetPhotoPos" disabled>Reset Foto</button>
+          </div>
+
+          <div class="control-row">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn" id="btnUploadPhoto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Upload Foto
+              </button>
+              <button type="button" class="btn" id="btnUploadPngGallery">
+                Upload PNG
+              </button>
+              <button type="button" class="btn btn-danger" id="btnClearPngGallery" disabled>
+                Hapus
+              </button>
+            </div>
+
+            <div class="pill-group" aria-label="Penyesuaian Template Galeri">
+              <button type="button" class="pill-btn active" id="btnTplFitGallery" data-tpl-mode="fit" disabled>Fit</button>
+              <button type="button" class="pill-btn" id="btnTplFillGallery" data-tpl-mode="fill" disabled>Fill</button>
+              <button type="button" class="pill-btn" id="btnTplStretchGallery" data-tpl-mode="stretch" disabled>Stretch</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <button type="button" class="btn btn-primary" id="btnDownloadGallery" style="width:100%;" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Simpan / Download Hasil (JPG)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Kamera &amp; Template PNG &bull; <strong>by PaSya</strong>
+    </footer>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="inputPngTemplate" class="hidden-input" accept="image/png" />
+  <input type="file" id="inputGalleryPhoto" class="hidden-input" accept="image/jpeg,image/png,image/webp" />
+
+  <!-- Capture Preview Modal -->
+  <div class="modal-backdrop" id="captureModal" role="dialog" aria-modal="true" aria-labelledby="captureModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="captureModalTitle">Pratinjau Hasil Foto</h3>
+        <button type="button" class="btn" id="btnCloseModal" style="padding:5px 10px;">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <img id="capturePreviewImg" class="preview-img" alt="Hasil foto gabungan template" />
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Format: JPG</span>
+        <button type="button" class="btn btn-primary" id="btnDownloadCapture">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Simpan ke Galeri (JPG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Application State
+      const state = {
+        activeMode: 'camera', // 'camera' | 'gallery'
+        facingMode: 'environment', // 'environment' | 'user'
+        stream: null,
+        cameraReady: false,
+
+        // Shared PNG Template
+        templateImg: null,
+        templateUrl: null,
+        templateName: '',
+        templateMode: 'fit', // 'fit' | 'fill' | 'stretch'
+
+        // Gallery Photo State
+        photoImg: null,
+        photoName: '',
+        photoZoom: 1,
+        photoPanX: 0, // normalized relative to canvas width
+        photoPanY: 0, // normalized relative to canvas height
+        exportFormat: 'image/jpeg',
+
+        // Captured Camera Canvas
+        capturedCanvas: null,
+        cameraExportFormat: 'image/jpeg'
+      };
+
+      // DOM References
+      const tabCamera = document.getElementById('tabCamera');
+      const tabGallery = document.getElementById('tabGallery');
+      const panelCamera = document.getElementById('panelCamera');
+      const panelGallery = document.getElementById('panelGallery');
+
+      const cameraStage = document.getElementById('cameraStage');
+      const cameraVideo = document.getElementById('cameraVideo');
+      const liveTemplateOverlay = document.getElementById('liveTemplateOverlay');
+      const cameraStatusDot = document.getElementById('cameraStatusDot');
+      const cameraStatusText = document.getElementById('cameraStatusText');
+      const liveTemplatePill = document.getElementById('liveTemplatePill');
+      const liveTemplateName = document.getElementById('liveTemplateName');
+      const cameraErrorOverlay = document.getElementById('cameraErrorOverlay');
+      const cameraErrorTitle = document.getElementById('cameraErrorTitle');
+      const cameraErrorDesc = document.getElementById('cameraErrorDesc');
+      const btnRetryCamera = document.getElementById('btnRetryCamera');
+      const btnGoGalleryFromErr = document.getElementById('btnGoGalleryFromErr');
+
+      const btnUploadPngLive = document.getElementById('btnUploadPngLive');
+      const btnClearPngLive = document.getElementById('btnClearPngLive');
+      const btnTplFitLive = document.getElementById('btnTplFitLive');
+      const btnTplFillLive = document.getElementById('btnTplFillLive');
+      const btnTplStretchLive = document.getElementById('btnTplStretchLive');
+      const btnTplResetLive = document.getElementById('btnTplResetLive');
+      const btnSwitchCamera = document.getElementById('btnSwitchCamera');
+      const btnSnap = document.getElementById('btnSnap');
+      const cameraFlash = document.getElementById('cameraFlash');
+      const btnLastSnap = document.getElementById('btnLastSnap');
+      const lastSnapThumb = document.getElementById('lastSnapThumb');
+
+      const galleryStage = document.getElementById('galleryStage');
+      const galleryCanvas = document.getElementById('galleryCanvas');
+      const galleryEmptyState = document.getElementById('galleryEmptyState');
+      const galleryStatusDot = document.getElementById('galleryStatusDot');
+      const galleryStatusText = document.getElementById('galleryStatusText');
+      const galleryTemplatePill = document.getElementById('galleryTemplatePill');
+      const galleryTemplateName = document.getElementById('galleryTemplateName');
+
+      const galleryZoomSlider = document.getElementById('galleryZoomSlider');
+      const galleryZoomVal = document.getElementById('galleryZoomVal');
+      const btnResetPhotoPos = document.getElementById('btnResetPhotoPos');
+      const btnUploadPhotoEmpty = document.getElementById('btnUploadPhotoEmpty');
+      const btnUploadPhoto = document.getElementById('btnUploadPhoto');
+      const btnUploadPngGallery = document.getElementById('btnUploadPngGallery');
+      const btnClearPngGallery = document.getElementById('btnClearPngGallery');
+      const btnTplFitGallery = document.getElementById('btnTplFitGallery');
+      const btnTplFillGallery = document.getElementById('btnTplFillGallery');
+      const btnTplStretchGallery = document.getElementById('btnTplStretchGallery');
+      const btnDownloadGallery = document.getElementById('btnDownloadGallery');
+
+      const inputPngTemplate = document.getElementById('inputPngTemplate');
+      const inputGalleryPhoto = document.getElementById('inputGalleryPhoto');
+
+      const captureModal = document.getElementById('captureModal');
+      const capturePreviewImg = document.getElementById('capturePreviewImg');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const btnDownloadCapture = document.getElementById('btnDownloadCapture');
+
+      const toastEl = document.getElementById('toastEl');
+      let toastTimer = null;
+
+      // Utility: Toast Notification
+      function showToast(message, type) {
+        toastEl.textContent = message;
+        toastEl.className = 'toast show' + (type ? ' ' + type : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3000);
+      }
+
+      // Utility: Draw Template onto Canvas Context with Fit/Fill precision
+      function drawTemplateOnContext(ctx, canvasW, canvasH, tplImg, mode) {
+        if (!tplImg || !tplImg.naturalWidth || !tplImg.naturalHeight) return;
+        if (mode === 'stretch') {
+          ctx.drawImage(tplImg, 0, 0, canvasW, canvasH);
+          return;
+        }
+        const tw = tplImg.naturalWidth;
+        const th = tplImg.naturalHeight;
+        const scale = mode === 'fill'
+          ? Math.max(canvasW / tw, canvasH / th)
+          : Math.min(canvasW / tw, canvasH / th);
+        const dw = tw * scale;
+        const dh = th * scale;
+        const dx = (canvasW - dw) / 2;
+        const dy = (canvasH - dh) / 2;
+        ctx.drawImage(tplImg, dx, dy, dw, dh);
+      }
+
+      // Utility: Trigger Download
+      function downloadCanvasImage(canvas, mimeType, prefix) {
+        const ext = mimeType === 'image/jpeg' ? 'jpg' : 'png';
+        const now = new Date();
+        const stamp = now.getFullYear().toString() +
+          String(now.getMonth() + 1).padStart(2, '0') +
+          String(now.getDate()).padStart(2, '0') + '-' +
+          String(now.getHours()).padStart(2, '0') +
+          String(now.getMinutes()).padStart(2, '0') +
+          String(now.getSeconds()).padStart(2, '0');
+        const filename = prefix + '-' + stamp + '.' + ext;
+
+        if (mimeType === 'image/jpeg') {
+          const jpgCanvas = document.createElement('canvas');
+          jpgCanvas.width = canvas.width;
+          jpgCanvas.height = canvas.height;
+          const jCtx = jpgCanvas.getContext('2d');
+          jCtx.fillStyle = '#000000';
+          jCtx.fillRect(0, 0, jpgCanvas.width, jpgCanvas.height);
+          jCtx.drawImage(canvas, 0, 0);
+          canvas = jpgCanvas;
+        }
+
+        const quality = mimeType === 'image/jpeg' ? 0.94 : undefined;
+
+        function triggerHrefDownload(href, isBlob) {
+          const link = document.createElement('a');
+          link.href = href;
+          link.download = filename;
+          link.rel = 'noopener';
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (isBlob) {
+            setTimeout(function () {
+              URL.revokeObjectURL(href);
+            }, 60000);
+          }
+          showToast('Foto tersimpan (' + ext.toUpperCase() + '). Cek folder Unduhan/Galeri.', 'success');
+        }
+
+        if (typeof canvas.toBlob === 'function') {
+          canvas.toBlob(function (blob) {
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              triggerHrefDownload(url, true);
+            } else {
+              try {
+                triggerHrefDownload(canvas.toDataURL(mimeType, quality), false);
+              } catch (e) {
+                showToast('Gagal memproses gambar untuk diunduh.', 'error');
+              }
+            }
+          }, mimeType, quality);
+        } else {
+          try {
+            triggerHrefDownload(canvas.toDataURL(mimeType, quality), false);
+          } catch (e) {
+            showToast('Browser tidak mendukung penyimpanan gambar.', 'error');
+          }
+        }
+      }
+
+      // Mode Switching
+      function switchMode(mode) {
+        state.activeMode = mode;
+        const isCam = mode === 'camera';
+
+        tabCamera.classList.toggle('active', isCam);
+        tabGallery.classList.toggle('active', !isCam);
+        panelCamera.classList.toggle('active', isCam);
+        panelGallery.classList.toggle('active', !isCam);
+
+        if (isCam) {
+          if (!state.stream) {
+            startCamera();
+          }
+        } else {
+          resizeGalleryCanvas();
+        }
+      }
+
+      tabCamera.addEventListener('click', function () { switchMode('camera'); });
+      tabGallery.addEventListener('click', function () { switchMode('gallery'); });
+      btnGoGalleryFromErr.addEventListener('click', function () { switchMode('gallery'); });
+
+      // Camera Handling
+      function stopCameraStream() {
+        if (state.stream) {
+          state.stream.getTracks().forEach(function (track) {
+            track.stop();
+          });
+          state.stream = null;
+        }
+        state.cameraReady = false;
+        btnSnap.disabled = true;
+      }
+
+      async function startCamera() {
+        stopCameraStream();
+        cameraErrorOverlay.classList.remove('visible');
+        cameraStatusDot.classList.add('off');
+        cameraStatusText.textContent = 'Menghubungkan kamera...';
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showCameraError(
+            'Browser Tidak Mendukung Kamera',
+            'Pastikan halaman dibuka melalui HTTPS atau localhost di browser modern (Chrome/Safari).'
+          );
+          return;
+        }
+
+        const constraints = {
+          audio: false,
+          video: {
+            facingMode: { ideal: state.facingMode },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          }
+        };
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia(constraints);
+          state.stream = stream;
+          cameraVideo.srcObject = stream;
+
+          const isFront = state.facingMode === 'user';
+          cameraVideo.classList.toggle('mirrored', isFront);
+
+          await cameraVideo.play();
+          state.cameraReady = true;
+          btnSnap.disabled = false;
+          cameraStatusDot.classList.remove('off');
+          cameraStatusText.textContent = isFront ? 'Kamera Depan (Mirror)' : 'Kamera Belakang';
+        } catch (err) {
+          let title = 'Kamera Tidak Dapat Diakses';
+          let desc = 'Terjadi kendala saat membuka kamera perangkat.';
+
+          if (err && err.name === 'NotAllowedError') {
+            title = 'Izin Kamera Ditolak';
+            desc = 'Aktifkan izin kamera pada pengaturan browser Anda, lalu tekan "Coba Lagi".';
+          } else if (err && err.name === 'NotFoundError') {
+            title = 'Kamera Tidak Ditemukan';
+            desc = 'Perangkat ini tidak memiliki kamera yang tersedia atau sedang tidak terdeteksi.';
+          } else if (err && err.name === 'NotReadableError') {
+            title = 'Kamera Sedang Digunakan';
+            desc = 'Tutup aplikasi lain yang sedang memakai kamera, lalu coba lagi.';
+          } else if (err && err.name === 'OverconstrainedError') {
+            try {
+              const fallbackStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+              state.stream = fallbackStream;
+              cameraVideo.srcObject = fallbackStream;
+              await cameraVideo.play();
+              state.cameraReady = true;
+              btnSnap.disabled = false;
+              cameraStatusDot.classList.remove('off');
+              cameraStatusText.textContent = 'Kamera Aktif';
+              return;
+            } catch (e2) {
+              desc = 'Resolusi atau mode kamera tidak didukung perangkat ini.';
+            }
+          }
+          showCameraError(title, desc);
+        }
+      }
+
+      function showCameraError(title, desc) {
+        cameraStatusDot.classList.add('off');
+        cameraStatusText.textContent = 'Kamera nonaktif';
+        cameraErrorTitle.textContent = title;
+        cameraErrorDesc.textContent = desc;
+        cameraErrorOverlay.classList.add('visible');
+        btnSnap.disabled = true;
+      }
+
+      btnRetryCamera.addEventListener('click', startCamera);
+
+      btnSwitchCamera.addEventListener('click', function () {
+        state.facingMode = state.facingMode === 'environment' ? 'user' : 'environment';
+        startCamera();
+      });
+
+      // Template PNG Management (Shared between Mode 1 & Mode 2)
+      function syncTemplateUI() {
+        const hasTpl = Boolean(state.templateImg);
+
+        if (hasTpl) {
+          liveTemplateOverlay.src = state.templateUrl;
+          liveTemplateOverlay.classList.add('visible');
+          liveTemplateOverlay.classList.toggle('mode-fill', state.templateMode === 'fill');
+          liveTemplateOverlay.classList.toggle('mode-stretch', state.templateMode === 'stretch');
+          liveTemplatePill.style.display = 'inline-flex';
+          liveTemplateName.textContent = state.templateName || 'Template PNG';
+          galleryTemplatePill.style.display = 'inline-flex';
+          galleryTemplateName.textContent = state.templateName || 'Template PNG';
+        } else {
+          liveTemplateOverlay.removeAttribute('src');
+          liveTemplateOverlay.classList.remove('visible', 'mode-fill', 'mode-stretch');
+          liveTemplatePill.style.display = 'none';
+          galleryTemplatePill.style.display = 'none';
+        }
+
+        btnClearPngLive.disabled = !hasTpl;
+        btnTplFitLive.disabled = !hasTpl;
+        btnTplFillLive.disabled = !hasTpl;
+        btnTplStretchLive.disabled = !hasTpl;
+        btnTplResetLive.disabled = !hasTpl;
+
+        btnClearPngGallery.disabled = !hasTpl;
+        btnTplFitGallery.disabled = !hasTpl;
+        btnTplFillGallery.disabled = !hasTpl;
+        btnTplStretchGallery.disabled = !hasTpl;
+
+        btnTplFitLive.classList.toggle('active', state.templateMode === 'fit');
+        btnTplFillLive.classList.toggle('active', state.templateMode === 'fill');
+        btnTplStretchLive.classList.toggle('active', state.templateMode === 'stretch');
+        btnTplFitGallery.classList.toggle('active', state.templateMode === 'fit');
+        btnTplFillGallery.classList.toggle('active', state.templateMode === 'fill');
+        btnTplStretchGallery.classList.toggle('active', state.templateMode === 'stretch');
+
+        renderGalleryCanvas();
+      }
+
+      function setTemplateMode(mode) {
+        state.templateMode = mode;
+        syncTemplateUI();
+      }
+
+      btnTplFitLive.addEventListener('click', function () { setTemplateMode('fit'); });
+      btnTplFillLive.addEventListener('click', function () { setTemplateMode('fill'); });
+      btnTplStretchLive.addEventListener('click', function () { setTemplateMode('stretch'); });
+      btnTplFitGallery.addEventListener('click', function () { setTemplateMode('fit'); });
+      btnTplFillGallery.addEventListener('click', function () { setTemplateMode('fill'); });
+      btnTplStretchGallery.addEventListener('click', function () { setTemplateMode('stretch'); });
+
+      btnTplResetLive.addEventListener('click', function () {
+        setTemplateMode('fit');
+        showToast('Posisi template direset ke Fit.');
+      });
+
+      function clearTemplate() {
+        if (state.templateUrl) {
+          URL.revokeObjectURL(state.templateUrl);
+        }
+        state.templateImg = null;
+        state.templateUrl = null;
+        state.templateName = '';
+        state.templateMode = 'fit';
+        inputPngTemplate.value = '';
+        syncTemplateUI();
+        showToast('Template PNG dihapus.');
+      }
+
+      btnClearPngLive.addEventListener('click', clearTemplate);
+      btnClearPngGallery.addEventListener('click', clearTemplate);
+
+      btnUploadPngLive.addEventListener('click', function () { inputPngTemplate.click(); });
+      btnUploadPngGallery.addEventListener('click', function () { inputPngTemplate.click(); });
+
+      inputPngTemplate.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const isPng = file.type === 'image/png' || /\.png$/i.test(file.name);
+        if (!isPng) {
+          showToast('File template harus berformat PNG (.png).', 'error');
+          inputPngTemplate.value = '';
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          if (state.templateUrl) {
+            URL.revokeObjectURL(state.templateUrl);
+          }
+          state.templateImg = img;
+          state.templateUrl = url;
+          state.templateName = file.name.length > 20 ? file.name.slice(0, 17) + '...' : file.name;
+          syncTemplateUI();
+          showToast('Template PNG berhasil dipasang.', 'success');
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          showToast('Gagal memuat file PNG. Pastikan file tidak rusak.', 'error');
+        };
+        img.src = url;
+      });
+
+      // Capture Live Camera + PNG Template
+      btnSnap.addEventListener('click', function () {
+        if (!state.cameraReady || !cameraVideo.videoWidth || !cameraVideo.videoHeight) {
+          showToast('Kamera belum siap.', 'error');
+          return;
+        }
+
+        const vw = cameraVideo.videoWidth;
+        const vh = cameraVideo.videoHeight;
+        const stageW = cameraStage.clientWidth || vw;
+        const stageH = cameraStage.clientHeight || vh;
+        const stageAspect = stageW / stageH;
+        const videoAspect = vw / vh;
+
+        let sx = 0, sy = 0, sWidth = vw, sHeight = vh;
+        if (videoAspect > stageAspect) {
+          sWidth = vh * stageAspect;
+          sx = (vw - sWidth) / 2;
+        } else {
+          sHeight = vw / stageAspect;
+          sy = (vh - sHeight) / 2;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(sWidth);
+        canvas.height = Math.round(sHeight);
+        const ctx = canvas.getContext('2d');
+
+        ctx.save();
+        if (state.facingMode === 'user') {
+          ctx.translate(canvas.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(cameraVideo, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        if (state.templateImg) {
+          drawTemplateOnContext(ctx, canvas.width, canvas.height, state.templateImg, state.templateMode);
+        }
+
+        state.capturedCanvas = canvas;
+
+        // Flash feedback
+        cameraFlash.classList.add('active');
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            cameraFlash.classList.remove('active');
+          }, 60);
+        });
+
+        // Update optional thumbnail preview in corner
+        try {
+          lastSnapThumb.src = canvas.toDataURL('image/jpeg', 0.7);
+          btnLastSnap.style.visibility = 'visible';
+        } catch (_) {}
+
+        // Save immediately without confirmation
+        downloadCanvasImage(canvas, 'image/jpeg', 'kamera-pasya');
+      });
+
+      btnLastSnap.addEventListener('click', function () {
+        if (!state.capturedCanvas) return;
+        updateCaptureModalPreview();
+        captureModal.classList.add('visible');
+      });
+
+      function updateCaptureModalPreview() {
+        if (!state.capturedCanvas) return;
+        const fmt = state.cameraExportFormat;
+        capturePreviewImg.src = state.capturedCanvas.toDataURL(fmt, fmt === 'image/jpeg' ? 0.94 : undefined);
+      }
+
+      btnDownloadCapture.addEventListener('click', function () {
+        if (!state.capturedCanvas) return;
+        downloadCanvasImage(state.capturedCanvas, state.cameraExportFormat, 'kamera-pasya');
+      });
+
+      btnCloseModal.addEventListener('click', function () {
+        captureModal.classList.remove('visible');
+      });
+
+      captureModal.addEventListener('click', function (e) {
+        if (e.target === captureModal) {
+          captureModal.classList.remove('visible');
+        }
+      });
+
+      // MODE 2: GALLERY PHOTO EDITOR
+      function triggerPhotoUpload() {
+        inputGalleryPhoto.click();
+      }
+
+      btnUploadPhoto.addEventListener('click', triggerPhotoUpload);
+      btnUploadPhotoEmpty.addEventListener('click', function (e) {
+        e.stopPropagation();
+        triggerPhotoUpload();
+      });
+      galleryEmptyState.addEventListener('click', triggerPhotoUpload);
+
+      inputGalleryPhoto.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        const isValid = validTypes.includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+        if (!isValid) {
+          showToast('Format foto tidak valid. Gunakan JPG, PNG, atau WEBP.', 'error');
+          inputGalleryPhoto.value = '';
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          state.photoImg = img;
+          state.photoName = file.name;
+          state.photoZoom = 1;
+          state.photoPanX = 0;
+          state.photoPanY = 0;
+
+          galleryZoomSlider.value = '1';
+          galleryZoomVal.textContent = '100%';
+          galleryZoomSlider.disabled = false;
+          btnResetPhotoPos.disabled = false;
+          btnDownloadGallery.disabled = false;
+
+          galleryEmptyState.classList.add('hidden');
+          galleryStatusDot.classList.remove('off');
+          galleryStatusText.textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px';
+
+          resizeGalleryCanvas();
+          showToast('Foto dimuat. Geser atau zoom untuk menyesuaikan.', 'success');
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          showToast('Gagal membaca foto. Coba pilih file lain.', 'error');
+        };
+        img.src = url;
+      });
+
+      function resizeGalleryCanvas() {
+        const w = galleryStage.clientWidth;
+        const h = galleryStage.clientHeight;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        galleryCanvas.width = Math.round(w * dpr);
+        galleryCanvas.height = Math.round(h * dpr);
+        renderGalleryCanvas();
+      }
+
+      function renderCompositeToContext(ctx, canvasW, canvasH) {
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        ctx.fillStyle = '#06080c';
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        if (state.photoImg) {
+          const pw = state.photoImg.naturalWidth;
+          const ph = state.photoImg.naturalHeight;
+          const baseScale = Math.min(canvasW / pw, canvasH / ph);
+          const scale = baseScale * state.photoZoom;
+          const dw = pw * scale;
+          const dh = ph * scale;
+          const dx = (canvasW - dw) / 2 + state.photoPanX * canvasW;
+          const dy = (canvasH - dh) / 2 + state.photoPanY * canvasH;
+          ctx.drawImage(state.photoImg, dx, dy, dw, dh);
+        }
+
+        if (state.templateImg) {
+          drawTemplateOnContext(ctx, canvasW, canvasH, state.templateImg, state.templateMode);
+        }
+      }
+
+      function renderGalleryCanvas() {
+        const ctx = galleryCanvas.getContext('2d');
+        if (!ctx || !galleryCanvas.width || !galleryCanvas.height) return;
+        renderCompositeToContext(ctx, galleryCanvas.width, galleryCanvas.height);
+      }
+
+      galleryZoomSlider.addEventListener('input', function () {
+        state.photoZoom = parseFloat(galleryZoomSlider.value) || 1;
+        galleryZoomVal.textContent = Math.round(state.photoZoom * 100) + '%';
+        renderGalleryCanvas();
+      });
+
+      btnResetPhotoPos.addEventListener('click', function () {
+        state.photoZoom = 1;
+        state.photoPanX = 0;
+        state.photoPanY = 0;
+        galleryZoomSlider.value = '1';
+        galleryZoomVal.textContent = '100%';
+        renderGalleryCanvas();
+        showToast('Posisi & zoom foto direset.');
+      });
+
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let startPanX = 0;
+      let startPanY = 0;
+
+      galleryCanvas.addEventListener('pointerdown', function (e) {
+        if (!state.photoImg) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startPanX = state.photoPanX;
+        startPanY = state.photoPanY;
+        galleryCanvas.setPointerCapture(e.pointerId);
+      });
+
+      galleryCanvas.addEventListener('pointermove', function (e) {
+        if (!isDragging || !state.photoImg) return;
+        const rect = galleryCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        state.photoPanX = startPanX + (e.clientX - dragStartX) / rect.width;
+        state.photoPanY = startPanY + (e.clientY - dragStartY) / rect.height;
+        renderGalleryCanvas();
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e && e.pointerId !== undefined) {
+          try {
+            galleryCanvas.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+      }
+
+      galleryCanvas.addEventListener('pointerup', endDrag);
+      galleryCanvas.addEventListener('pointercancel', endDrag);
+
+      btnDownloadGallery.addEventListener('click', function () {
+        if (!state.photoImg) {
+          showToast('Pilih foto terlebih dahulu.', 'error');
+          return;
+        }
+
+        const stageW = galleryStage.clientWidth || 1080;
+        const stageH = galleryStage.clientHeight || 1080;
+        const stageAspect = stageW / stageH;
+
+        const baseLongEdge = Math.min(Math.max(state.photoImg.naturalWidth, state.photoImg.naturalHeight, 1440), 3200);
+        let exportW, exportH;
+        if (stageAspect >= 1) {
+          exportW = baseLongEdge;
+          exportH = Math.round(baseLongEdge / stageAspect);
+        } else {
+          exportH = baseLongEdge;
+          exportW = Math.round(baseLongEdge * stageAspect);
+        }
+
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = exportW;
+        exportCanvas.height = exportH;
+        const ctx = exportCanvas.getContext('2d');
+        renderCompositeToContext(ctx, exportW, exportH);
+
+        downloadCanvasImage(exportCanvas, state.exportFormat, 'edit-pasya');
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.activeMode === 'gallery') {
+          resizeGalleryCanvas();
+        }
+      });
+
+      // PWA Service Worker & Install Prompt
+      const btnInstallPwa = document.getElementById('btnInstallPwa');
+      let deferredPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnInstallPwa) btnInstallPwa.style.display = 'inline-flex';
+      });
+
+      if (btnInstallPwa) {
+        btnInstallPwa.addEventListener('click', async function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Aplikasi sedang diinstal ke layar utama.', 'success');
+          }
+          deferredPrompt = null;
+          btnInstallPwa.style.display = 'none';
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      // Initialize App
+      syncTemplateUI();
+      startCamera();
+    })();
+  </script>
+</body>
+</html>
