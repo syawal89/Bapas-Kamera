@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kamera-pasya-pwa-v1';
+const CACHE_NAME = 'kamera-bapas-pwa-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -1,7 +1,7 @@
 {
-  "name": "Kamera & Template PNG — by PaSya",
-  "short_name": "Kamera PaSya",
-  "description": "Aplikasi kamera live dengan overlay template PNG transparan dan editor foto galeri.",
+  "name": "Kamera Bapas — by PaSya",
+  "short_name": "Kamera Bapas",
+  "description": "Aplikasi kamera Bapas dengan overlay template PNG, rasio otomatis, serta tag lokasi dan waktu lokal.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
